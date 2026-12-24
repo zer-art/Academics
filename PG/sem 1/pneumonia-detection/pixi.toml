@@ -1,0 +1,28 @@
+[workspace]
+authors = ["Pawan Parida <135092407+zer-art@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "pneumonia-detection"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+api = "uvicorn backend.app:app --reload --host 0.0.0.0 --port 8000"
+frontend-install = "npm --prefix frontend install"
+frontend = "npm --prefix frontend run dev"
+frontend-build = "npm --prefix frontend run build"
+
+[dependencies]
+python = "3.11.*"
+nodejs = ">=22,<23"
+
+[pypi-dependencies]
+tensorflow = ">=2.21.0, <3"
+matplotlib = ">=3.11.2, <4"
+scikit-learn = ">=1.9.1, <2"
+seaborn = ">=0.13.2, <0.14"
+ipykernel = ">=7.4.0, <8"
+pillow = ">=12.3.0, <13"
+opencv-python-headless = ">=4.11.0, <5"
+fastapi = ">=0.115,<1"
+uvicorn = ">=0.34,<1"
+python-multipart = ">=0.0.20,<1"
