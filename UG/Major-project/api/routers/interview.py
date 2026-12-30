@@ -7,7 +7,6 @@ Endpoints:
 
 from fastapi import APIRouter, HTTPException, UploadFile, File
 from pydantic import BaseModel
-from typing import Literal
 from api.services.gemini_service import GeminiService
 from api.services.groq_service import GroqService
 

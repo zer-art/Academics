@@ -1,6 +1,6 @@
 # AIVOX — AI Interview Coach
 
-AIVOX is a premium, real-time AI-powered mock interview Progressive Web App (PWA) designed to provide instant feedback on verbal performance and posture/confidence. It features real-time speech-to-text, facial expression analysis, browser-native Text-to-Speech (TTS), and intelligent grading with Google Gemini.
+AIVOX is a premium, real-time AI-powered mock interview web application designed to provide instant feedback on verbal performance and posture/confidence. It features real-time speech-to-text, facial expression analysis, browser-native Text-to-Speech (TTS), and intelligent grading with Google Gemini.
 
 > [!NOTE]
 > Designed with modern web architectures and optimized to run on standard consumer hardware, AIVOX is completely free to host and test, utilizing optional Firebase demo modes and client-side web workers.
@@ -19,7 +19,7 @@ To keep CPU usage minimal and support rendering at 60 FPS, AIVOX utilizes a **ge
 | **CPU Usage** | 155% | **113%** | 🔋 **42% Less Load** |
 | **Memory Footprint** | 881 MB | **766 MB** | 📦 **1.2x Smaller** |
 
-### 2. Multi-Threaded PWA Architecture (Web Workers)
+### 2. Multi-Threaded Web Architecture (Web Workers)
 To prevent frame drops during video rendering and posture checks, the MediaPipe face mesh processing is executed inside a dedicated **Web Worker** (`facemesh.worker.ts`). The main thread remains dedicated to keeping the UI smooth and responsive.
 
 ### 3. Smart Fallback Demo Mode (Zero-Config Testability)
@@ -31,7 +31,7 @@ To ensure the app can be verified instantly without requiring database provision
 
 ```mermaid
 flowchart TD
-    subgraph Client [Browser Client PWA]
+    subgraph Client [Browser Client]
         UI[React UI Components] <--> Store[Zustand State Store]
         Webcam[Webcam Stream] --> Worker[Web Worker: MediaPipe FaceMesh]
         Worker -->|Confidence Coordinates| Store
@@ -91,9 +91,9 @@ Major-project/
 │       ├── gemini_service.py # Gemini interview & evaluation service
 │       ├── groq_service.py   # Groq transcription client
 │       └── firestore_service.py # Firestore admin SDK database service
-└── frontend/                # React Vite Frontend PWA
+└── frontend/                # React Vite Frontend
     ├── .env.local           # Frontend environment variables
-    ├── vite.config.ts       # Vite config (precache & PWA setup)
+    ├── vite.config.ts       # Vite configuration
     └── src/
         ├── App.tsx          # Router and Demo Mode initializer
         ├── workers/
@@ -129,18 +129,18 @@ iwr -useb https://pixi.sh/install.ps1 | iex
 ### 2. Clone the Repository & Configure Environments
 ```bash
 git clone https://github.com/zer-art/Academics.git
-cd Academics/Major-project
+cd Academics/UG/Major-project
 ```
 
 #### Create Backend Environment File (`.env` in project root):
 ```env
 # Required API Keys
-GEMINI=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 
 # Optional: Server Firebase Service Account (JSON string)
 # Leave empty to automatically fallback to local mock filesystem database
-FIREBASE_SERVICE_ACCOUNT=
+FIREBASE_SERVICE_ACCOUNT_JSON=
 ```
 
 #### Create Frontend Environment File (`frontend/.env.local`):
