@@ -5,8 +5,8 @@ Handles: question generation + answer evaluation.
 
 import json
 import os
-from google import genai
-from google.genai import types
+
+from google.genai import Client, Content, GenerateContentConfig, ThinkingConfig
 
 
 def _strip_code_fence(text: str) -> str:
@@ -25,7 +25,7 @@ class GeminiService:
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY environment variable is not set")
-        self.client = genai.Client(api_key=api_key)
+        self.client = Client(api_key=api_key)
         self.model = "gemini-2.5-flash"
 
     async def generate_questions(self, role: str) -> list[str]:
@@ -46,13 +46,13 @@ Rules:
 Return ONLY a JSON array of 5 strings. No markdown, no explanation:
 ["Question 1?", "Question 2?", "Question 3?", "Question 4?", "Question 5?"]"""
 
-        response = self.client.models.generate_content(
+        response = await self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=GenerateContentConfig(
                 temperature=0.7,
                 max_output_tokens=500,
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
+                thinking_config=ThinkingConfig(thinking_budget=0),
             ),
         )
 
@@ -71,7 +71,7 @@ CANDIDATE'S ANSWER: {answer}
 
 Evaluate based on:
 - Content Relevance (25%): Does the answer address the question directly?
-- Technical Accuracy (25%): Are concepts correct for a {role}?  
+- Technical Accuracy (25%): Are concepts correct for a {role}?
 - Communication (25%): Is it clear, structured, and professional?
 - Depth & Examples (25%): Does it demonstrate real experience with specifics?
 
@@ -90,13 +90,13 @@ Return ONLY valid JSON (no markdown):
   "improvements": ["<specific actionable improvement 1>", "<specific actionable improvement 2>"]
 }}"""
 
-        response = self.client.models.generate_content(
+        response = await self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=GenerateContentConfig(
                 temperature=0.2,  # Low temp for consistent scoring
                 max_output_tokens=400,
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
+                thinking_config=ThinkingConfig(thinking_budget=0),
             ),
         )
 
