@@ -4,7 +4,6 @@ and transcribes using Groq's ultra-fast Whisper API.
 """
 
 import os
-import io
 from groq import AsyncGroq
 
 
@@ -36,9 +35,6 @@ class GroqService:
         }
         ext = ext_map.get(content_type, "webm")
         filename = f"recording.{ext}"
-
-        audio_file = io.BytesIO(audio_bytes)
-        audio_file.name = filename
 
         transcription = await self.client.audio.transcriptions.create(
             file=(filename, audio_bytes, content_type),

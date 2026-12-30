@@ -9,6 +9,17 @@ from google import genai
 from google.genai import types
 
 
+def _strip_code_fence(text: str) -> str:
+    """Remove optional ```json ... ``` markdown wrappers from LLM output."""
+    content = text.strip()
+    if content.startswith("```"):
+        content = content.split("```")[1]
+        if content.startswith("json"):
+            content = content[4:]
+        content = content.strip()
+    return content
+
+
 class GeminiService:
     def __init__(self):
         api_key = os.getenv("GEMINI_API_KEY")
@@ -45,22 +56,7 @@ Return ONLY a JSON array of 5 strings. No markdown, no explanation:
             ),
         )
 
-        print(f"[DEBUG] Gemini raw response: {repr(response.text)}")
-        content = response.text.strip()
-        # Strip markdown code fences if present
-        if content.startswith("```"):
-            content = content.split("```")[1]
-            if content.startswith("json"):
-                content = content[4:]
-            content = content.strip()
-        
-        print(f"[DEBUG] Cleaned content: {repr(content)}")
-
-        try:
-            questions = json.loads(content)
-        except Exception as e:
-            print(f"[ERROR] JSON parse failed: {e}")
-            raise e
+        questions = json.loads(_strip_code_fence(response.text))
 
         if not isinstance(questions, list) or len(questions) != 5:
             raise ValueError("Gemini returned unexpected question format")
@@ -104,14 +100,7 @@ Return ONLY valid JSON (no markdown):
             ),
         )
 
-        content = response.text.strip()
-        if content.startswith("```"):
-            content = content.split("```")[1]
-            if content.startswith("json"):
-                content = content[4:]
-            content = content.strip()
-
-        result = json.loads(content)
+        result = json.loads(_strip_code_fence(response.text))
         # Validate + clamp score
         result["score"] = max(0, min(100, int(result.get("score", 70))))
         result.setdefault("strengths", [])

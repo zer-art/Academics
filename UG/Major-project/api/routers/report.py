@@ -6,10 +6,8 @@ Endpoints:
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional
-from api.services.gemini_service import GeminiService
 
 router = APIRouter()
-gemini = GeminiService()
 
 
 # ─── Pydantic Models ──────────────────────────────────────────────────────────

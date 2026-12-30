@@ -37,9 +37,9 @@ const FEATURES = [
     desc: 'Full interview report saved to your account. Track score trends across sessions to measure real progress.',
   },
   {
-    icon: '📱',
-    title: 'Installable PWA',
-    desc: 'Install on any device — works offline, launches instantly, feels like a native app.',
+    icon: '⚡',
+    title: 'Demo Mode Ready',
+    desc: 'Try the full interview flow immediately in the browser — works with Firebase or local demo mode.',
   },
 ];
 
